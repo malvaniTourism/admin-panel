@@ -85,7 +85,7 @@ const ActivityLogs = () => {
       if (f.ip_address) body.ip_address = f.ip_address;
 
       const data = await apiService('POST', `analytics/activityLogs?page=${page}`, body);
-      if (!data.success) { setAlert({ type: 'warning', message: parseApiMessage(data.message) || 'Failed to load logs' }); return; }
+      if (!data.success) { setAlert({ type: 'danger', message: parseApiMessage(data.message) || 'Failed to load logs' }); return; }
       const inner = data.data?.data ?? data.data ?? [];
       setLogs(Array.isArray(inner) ? inner : []);
       setTotalPages(data.data?.last_page || 1);
@@ -121,7 +121,7 @@ const ActivityLogs = () => {
 
   return (
     <>
-      {alert && <AlertModal type={alert.type} message={alert.message} onClose={() => setAlert(null)} />}
+      <AlertModal alert={alert} onClose={() => setAlert(null)} />
 
       {/* Filters */}
       <CCard className="mb-4">

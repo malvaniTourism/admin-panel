@@ -47,7 +47,7 @@ const TrendingContent = () => {
         apiService('POST', 'analytics/topRoutes', body),
       ]);
       if (sitesRes.success) setSites(sitesRes.data || []);
-      else setAlert({ type: 'warning', message: parseApiMessage(sitesRes.message) || 'Failed to load top sites' });
+      else setAlert({ type: 'danger', message: parseApiMessage(sitesRes.message) || 'Failed to load top sites' });
       if (eventsRes.success) setEvents(eventsRes.data || []);
       if (routesRes.success) setRoutes(routesRes.data || []);
     } catch (err) {
@@ -98,9 +98,7 @@ const TrendingContent = () => {
 
   return (
     <>
-      {alert && (
-        <AlertModal type={alert.type} message={alert.message} onClose={() => setAlert(null)} />
-      )}
+      <AlertModal alert={alert} onClose={() => setAlert(null)} />
 
       <CCard className="mb-4">
         <CCardHeader><strong>Trending Content</strong></CCardHeader>

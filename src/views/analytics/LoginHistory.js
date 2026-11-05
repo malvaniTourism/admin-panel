@@ -71,7 +71,7 @@ const LoginHistory = () => {
       if (f.date_to) body.date_to = f.date_to;
 
       const data = await apiService('POST', `analytics/loginHistory?page=${page}`, body);
-      if (!data.success) { setAlert({ type: 'warning', message: parseApiMessage(data.message) || 'Failed to load login history' }); return; }
+      if (!data.success) { setAlert({ type: 'danger', message: parseApiMessage(data.message) || 'Failed to load login history' }); return; }
       const inner = data.data?.data ?? data.data ?? [];
       setLogs(Array.isArray(inner) ? inner : []);
       setTotalPages(data.data?.last_page || 1);
@@ -106,7 +106,7 @@ const LoginHistory = () => {
 
   return (
     <>
-      {alert && <AlertModal type={alert.type} message={alert.message} onClose={() => setAlert(null)} />}
+      <AlertModal alert={alert} onClose={() => setAlert(null)} />
 
       <CCard className="mb-4">
         <CCardHeader><strong>Login History</strong></CCardHeader>

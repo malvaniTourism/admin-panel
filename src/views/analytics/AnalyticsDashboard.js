@@ -41,7 +41,7 @@ const AnalyticsDashboard = () => {
         apiService('POST', 'analytics/activeUsers', {}),
       ]);
       if (statsRes.success) setStats(statsRes.data);
-      else setAlert({ type: 'warning', message: parseApiMessage(statsRes.message) || 'Failed to load dashboard stats' });
+      else setAlert({ type: 'danger', message: parseApiMessage(statsRes.message) || 'Failed to load dashboard stats' });
       if (activeRes.success) setActive(activeRes.data);
     } catch (err) {
       setAlert({ type: 'danger', message: err.message });
@@ -52,9 +52,7 @@ const AnalyticsDashboard = () => {
 
   return (
     <>
-      {alert && (
-        <AlertModal type={alert.type} message={alert.message} onClose={() => setAlert(null)} />
-      )}
+      <AlertModal alert={alert} onClose={() => setAlert(null)} />
       <CCard className="mb-4">
         <CCardHeader className="d-flex justify-content-between align-items-center">
           <strong>Analytics Dashboard</strong>

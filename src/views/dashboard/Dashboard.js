@@ -317,7 +317,7 @@ const Dashboard = () => {
         });
       } else if (failed.length) {
         setAlert({
-          type: 'warning',
+          type: 'danger',
           message: reasons.length ? reasons.join('\n') : `Could not load: ${failed.join(', ')}`,
         });
       }
@@ -589,7 +589,7 @@ const Dashboard = () => {
 
   return (
     <>
-      {alert && <AlertModal type={alert.type} message={alert.message} onClose={() => setAlert(null)} />}
+      <AlertModal alert={alert} onClose={() => setAlert(null)} />
 
       {/* Headline tiles — range totals with sparklines */}
       <CRow className="mb-4" xs={{ gutter: 4 }}>

@@ -45,7 +45,7 @@ const AnalyticsOverview = () => {
         apiService('POST', 'analytics/platformBreakdown', body),
       ]);
       if (evtRes.success) setEventSummary(evtRes.data || []);
-      else setAlert({ type: 'warning', message: parseApiMessage(evtRes.message) || 'Failed to load event summary' });
+      else setAlert({ type: 'danger', message: parseApiMessage(evtRes.message) || 'Failed to load event summary' });
       if (platRes.success) setPlatforms(platRes.data || []);
     } catch (err) {
       setAlert({ type: 'danger', message: err.message });
@@ -59,9 +59,7 @@ const AnalyticsOverview = () => {
 
   return (
     <>
-      {alert && (
-        <AlertModal type={alert.type} message={alert.message} onClose={() => setAlert(null)} />
-      )}
+      <AlertModal alert={alert} onClose={() => setAlert(null)} />
 
       {/* Date filter */}
       <CCard className="mb-4">
