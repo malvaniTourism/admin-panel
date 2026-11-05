@@ -76,6 +76,10 @@ const DECLARED = {
     value: 'family,friends,couple,work',
     description: 'Trip types offered in the app, comma separated. Only "family" changes pacing',
   },
+  max_note_chars: {
+    value: 500,
+    description: 'Longest free-text note a traveller may add to a trip; 0 removes the box entirely',
+  },
 };
 
 /** The groups an operator actually thinks in, rather than alphabetical order. */
@@ -105,6 +109,7 @@ const GROUPS = [
       'min_cart_places',
       'min_stops_per_day',
       'max_stops_per_day',
+      'max_note_chars',
       'interest_parent_codes',
     ],
   },
@@ -274,9 +279,28 @@ TripTypesPreview.propTypes = {
   draft: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
 };
 
+/** 0 is not a tighter limit, it is the box gone. */
+const NoteBoxPreview = ({ draft }) => {
+  const parsed = Number.parseInt(draft, 10);
+  if (Number.isNaN(parsed)) return null;
+
+  return (
+    <div className="mt-2 small text-body-secondary">
+      {parsed === 0
+        ? 'At 0 the app stops drawing the note box at all — the planner is served available: false, so travellers will not see it.'
+        : `Travellers get a ${parsed}-character box, with the app's counter drawn from this number.`}
+    </div>
+  );
+};
+
+NoteBoxPreview.propTypes = {
+  draft: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
+};
+
 const EXTRAS = {
   pacing_young_child_age: (draft, row) => <AgeBandPreview draft={draft} saved={row.value} />,
   trip_types: (draft) => <TripTypesPreview draft={draft} />,
+  max_note_chars: (draft) => <NoteBoxPreview draft={draft} />,
 };
 
 const Row = ({ row, onSave, saving }) => {
