@@ -45,6 +45,7 @@ const _nav = [
       { component: CNavItem, name: 'Trending Content', to: '/analytics/trending' },
       { component: CNavItem, name: 'Activity Logs', to: '/analytics/activity-logs' },
       { component: CNavItem, name: 'Login History', to: '/analytics/login-history' },
+      { component: CNavItem, name: 'Travellers', to: '/travellers' },
     ],
   },
   {

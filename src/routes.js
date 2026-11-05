@@ -69,6 +69,7 @@ const AnalyticsOverview = React.lazy(() => import('./views/analytics/AnalyticsOv
 const TrendingContent = React.lazy(() => import('./views/analytics/TrendingContent'))
 const ActivityLogs = React.lazy(() => import('./views/analytics/ActivityLogs'))
 const LoginHistory = React.lazy(() => import('./views/analytics/LoginHistory'))
+const TravellerDetail = React.lazy(() => import('./views/analytics/TravellerDetail'))
 
 // Icons
 const CoreUIIcons = React.lazy(() => import('./views/icons/coreui-icons/CoreUIIcons'))
@@ -162,6 +163,9 @@ const routes = [
   { path: '/analytics/trending', name: 'Trending Content', element: TrendingContent },
   { path: '/analytics/activity-logs', name: 'Activity Logs', element: ActivityLogs },
   { path: '/analytics/login-history', name: 'Login History', element: LoginHistory },
+  { path: '/travellers', name: 'Travellers', element: TravellerDetail },
+  // The id lives in the path so a row elsewhere can link straight to a person.
+  { path: '/travellers/:userId', name: 'Traveller', element: TravellerDetail },
 ]
 
 export default routes
