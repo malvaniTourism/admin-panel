@@ -26,6 +26,7 @@ import {
   CTableHeaderCell,
   CTableRow,
 } from '@coreui/react';
+import { Link } from 'react-router-dom';
 import CIcon from '@coreui/icons-react';
 import { cilFlagAlt, cilCheckCircle } from '@coreui/icons';
 import PropTypes from 'prop-types';
@@ -291,7 +292,28 @@ const AiGenerations = () => {
                         </CBadge>
                       ) : null}
                     </CTableDataCell>
-                    <CTableDataCell>{r.user_id ?? '—'}</CTableDataCell>
+                    <CTableDataCell className="small">
+                      {r.user ? (
+                        <>
+                          <div>
+                            <Link to={`/travellers/${r.user.id}`}>
+                              {r.user.name || `User #${r.user.id}`}
+                            </Link>
+                          </div>
+                          {r.user.email ? (
+                            <div className="text-body-secondary">{r.user.email}</div>
+                          ) : null}
+                        </>
+                      ) : (
+                        // No `user` means either a backend that predates it
+                        // sending one, or an account since deleted. The id is
+                        // still the truth about who ran this, so show it
+                        // rather than an em dash that loses the link to them.
+                        <span className="text-body-secondary">
+                          {r.user_id != null ? `#${r.user_id}` : '—'}
+                        </span>
+                      )}
+                    </CTableDataCell>
                     <CTableDataCell>
                       <div className="small">{r.model || r.driver || '—'}</div>
                     </CTableDataCell>
